@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>The History of Football in Ukraine</title>
+  <meta name="description" content="An interactive presentation about the history of football in Ukraine.">
+  <meta name="theme-color" content="#030705">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- SVG football symbol (used many times) -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <defs>
+      <clipPath id="ballClip"><circle cx="50" cy="50" r="47"/></clipPath>
+      <symbol id="ball" viewBox="0 0 100 100">
+        <circle cx="50" cy="50" r="48" fill="#fff"/>
+        <g clip-path="url(#ballClip)" fill="#111">
+          <polygon points="50,32 67,44 60,65 40,65 33,44"/>
+          <circle cx="78" cy="11" r="13"/>
+          <circle cx="96" cy="65" r="13"/>
+          <circle cx="50" cy="99" r="13"/>
+          <circle cx="4" cy="65" r="13"/>
+          <circle cx="22" cy="11" r="13"/>
+        </g>
+        <path d="M50 32V10M67 44L88 36M60 65L74 84M40 65L26 84M33 44L12 36" stroke="#111" stroke-width="2.5" fill="none" stroke-linecap="round" clip-path="url(#ballClip)"/>
+        <circle cx="50" cy="50" r="47.5" fill="none" stroke="#111" stroke-width="2.5"/>
+      </symbol>
+    </defs>
+  </svg>
+
+  <!-- Animated stadium background -->
+  <div class="bg" aria-hidden="true">
+    <div class="bg-photo"></div>
+    <div class="bg-shade"></div>
+    <div class="beam beam-1"></div>
+    <div class="beam beam-2"></div>
+    <div class="pitch-lines"></div>
+    <svg class="bg-ball b1"><use href="#ball"/></svg>
+    <svg class="bg-ball b2"><use href="#ball"/></svg>
+    <svg class="bg-ball b3"><use href="#ball"/></svg>
+  </div>
+
+  <!-- Progress bar -->
+  <div class="progress" role="progressbar" aria-label="Presentation progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="17" id="progress">
+    <div class="progress-fill" id="progressFill"></div>
+    <svg class="progress-ball" id="progressBall"><use href="#ball"/></svg>
+  </div>
+
+  <!-- Header / navigation -->
+  <header class="topbar">
+    <a class="brand" href="#slide-1" data-goto="0" aria-label="Go to the first slide">
+      <svg class="brand-ball"><use href="#ball"/></svg>
+      <span class="brand-text">UA <b>Football</b></span>
+    </a>
+
+    <nav class="nav" aria-label="Slide navigation" id="nav">
+      <button class="nav-btn" data-goto="0" title="Slide 1: Introduction"><span class="n">01</span><span class="l">Intro</span></button>
+      <button class="nav-btn" data-goto="1" title="Slide 2: The Beginning"><span class="n">02</span><span class="l">Beginning</span></button>
+      <button class="nav-btn" data-goto="2" title="Slide 3: Who Can Play"><span class="n">03</span><span class="l">Players</span></button>
+      <button class="nav-btn" data-goto="3" title="Slide 4: Famous Teams"><span class="n">04</span><span class="l">Stars</span></button>
+      <button class="nav-btn" data-goto="4" title="Slide 5: Tournaments"><span class="n">05</span><span class="l">Trophies</span></button>
+      <button class="nav-btn" data-goto="5" title="Slide 6: Conclusion"><span class="n">06</span><span class="l">Finish</span></button>
+    </nav>
+
+    <button class="icon-btn" id="fsBtn" aria-label="Enter fullscreen" title="Fullscreen (F)">
+      <svg class="ic-enter" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H5a2 2 0 0 0-2 2v3M16 3h3a2 2 0 0 1 2 2v3M8 21H5a2 2 0 0 1-2-2v-3M16 21h3a2 2 0 0 0 2-2v-3"/></svg>
+      <svg class="ic-exit" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h3a2 2 0 0 0 2-2V3M21 8h-3a2 2 0 0 1-2-2V3M3 16h3a2 2 0 0 1 2 2v3M21 16h-3a2 2 0 0 0-2 2v3"/></svg>
+    </button>
+  </header>
+
+  <!-- Slides -->
+  <main class="stage" id="stage">
+
+    <!-- SLIDE 1 -->
+    <section class="slide" id="slide-1" data-title="The History of Football in Ukraine" aria-label="Slide 1">
+      <div class="slide-inner grid-2">
+        <div class="copy">
+          <span class="eyebrow reveal"><i></i> A football documentary</span>
+          <h1 class="reveal">The History of <span class="grad">Football</span> in Ukraine</h1>
+          <p class="lead reveal">Football is one of the most popular sports in Ukraine. Millions of people watch and play this game. Football has a long and interesting history in our country.</p>
+          <div class="chips reveal">
+            <span class="chip">🇺🇦 Ukraine</span>
+            <span class="chip">👥 Millions of fans</span>
+            <span class="chip">🏟️ Big stadiums</span>
+          </div>
+          <div class="actions reveal">
+            <button class="btn primary" data-next>Start the story <span aria-hidden="true">→</span></button>
+            <button class="btn ghost" data-fs>Presentation mode</button>
+          </div>
+        </div>
+
+        <figure class="photo hero-photo reveal">
+          <img src="https://images.pexels.com/photos/28827841/pexels-photo-28827841.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=800&w=1200" alt="A football stadium with a bright green pitch at night">
+          <figcaption>Stadium lights. Green pitch. Big game.</figcaption>
+          <svg class="hero-ball"><use href="#ball"/></svg>
+          <span class="hero-shadow"></span>
+        </figure>
+      </div>
+    </section>
+
+    <!-- SLIDE 2 -->
+    <section class="slide" id="slide-2" data-title="The Beginning of Football" aria-label="Slide 2">
+      <div class="slide-inner grid-2">
+        <div class="copy">
+          <span class="eyebrow reveal"><i></i> Where did football begin?</span>
+          <h2 class="reveal">The Beginning of <span class="grad">Football</span></h2>
+          <p class="lead reveal">Modern football started in England in the 19th century. In Ukraine, the first football matches took place in Lviv and Odesa at the end of the 19th century. Football quickly became popular among people.</p>
+
+          <ol class="timeline reveal">
+            <li class="glass"><b>19th century</b><span>England</span></li>
+            <li class="glass"><b>End of 19th century</b><span>Lviv &amp; Odesa</span></li>
+            <li class="glass"><b>Then</b><span>Popular everywhere</span></li>
+          </ol>
+        </div>
+
+        <div class="collage">
+          <figure class="photo vintage a reveal">
+            <img src="https://images.pexels.com/photos/8978558/pexels-photo-8978558.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940" alt="An old black and white football match in a stadium">
+            <figcaption>Old football in England</figcaption>
+          </figure>
+          <figure class="photo vintage b reveal">
+            <img src="https://images.pexels.com/photos/17386108/pexels-photo-17386108.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940" alt="A historical style football photo">
+            <figcaption>Early football in Lviv</figcaption>
+          </figure>
+          <span class="year-tag reveal">1890s</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 3 -->
+    <section class="slide" id="slide-3" data-title="Who Can Play Football?" aria-label="Slide 3">
+      <div class="slide-inner grid-2">
+        <div class="copy">
+          <span class="eyebrow reveal"><i></i> Who plays football?</span>
+          <h2 class="reveal">Who Can Play <span class="grad">Football</span>?</h2>
+          <p class="lead reveal">Football is a sport for both men and women. Boys and girls can play football. There are men's and women's football teams in Ukraine and around the world. Football is a game for everyone.</p>
+          <div class="chips reveal">
+            <span class="chip big">👦 Boys</span>
+            <span class="chip big">👧 Girls</span>
+            <span class="chip big">🌍 Everyone</span>
+          </div>
+        </div>
+
+        <div class="duo reveal">
+          <figure class="panel">
+            <img src="https://images.pexels.com/photos/27394455/pexels-photo-27394455.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940" alt="Men playing a football match">
+            <figcaption><b>Men's football</b><small>Men's teams</small></figcaption>
+          </figure>
+          <figure class="panel">
+            <img src="https://images.pexels.com/photos/32266257/pexels-photo-32266257.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940" alt="Women playing a football match">
+            <figcaption><b>Women's football</b><small>Women's teams</small></figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 4 -->
+    <section class="slide" id="slide-4" data-title="Famous Ukrainian Teams and Players" aria-label="Slide 4">
+      <div class="slide-inner">
+        <div class="grid-2 tight">
+          <div class="copy">
+            <span class="eyebrow reveal"><i></i> Famous teams and players</span>
+            <h2 class="reveal small-h">Famous Ukrainian <span class="grad">Teams</span> and Players</h2>
+            <p class="lead reveal">Ukraine has many famous football teams. Dynamo Kyiv and Shakhtar Donetsk are two of the most popular clubs. Andriy Shevchenko is a famous Ukrainian football player. Oleksandr Zinchenko is also a well-known Ukrainian player.</p>
+
+            <div class="cards-2">
+              <article class="glass card reveal">
+                <span class="crest" style="--c1:#ffffff;--c2:#0a56c4;--ct:#0a56c4">DK</span>
+                <div><h3>Dynamo Kyiv</h3><p>Famous club from Kyiv</p></div>
+              </article>
+              <article class="glass card reveal">
+                <span class="crest" style="--c1:#ff8a00;--c2:#111;--ct:#fff">SD</span>
+                <div><h3>Shakhtar Donetsk</h3><p>Famous club from Donetsk</p></div>
+              </article>
+              <article class="glass card reveal">
+                <span class="avatar">AS</span>
+                <div><h3>Andriy Shevchenko</h3><p>Famous Ukrainian striker</p></div>
+              </article>
+              <article class="glass card reveal">
+                <span class="avatar">OZ</span>
+                <div><h3>Oleksandr Zinchenko</h3><p>Well-known Ukrainian player</p></div>
+              </article>
+            </div>
+          </div>
+
+          <div class="side">
+            <div class="mosaic">
+              <figure class="photo m1 reveal">
+                <img src="https://images.pexels.com/photos/13069970/pexels-photo-13069970.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940" alt="A big football stadium full of fans">
+                <figcaption>Famous stadiums</figcaption>
+              </figure>
+              <figure class="photo m2 reveal">
+                <img src="https://images.pexels.com/photos/28355085/pexels-photo-28355085.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940" alt="Two football players fight for the ball">
+                <figcaption>Football players</figcaption>
+              </figure>
+              <figure class="photo m3 reveal">
+                <img src="https://images.pexels.com/photos/30651230/pexels-photo-30651230.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940" alt="A stadium full of people at night">
+                <figcaption>Match night</figcaption>
+              </figure>
+            </div>
+
+            <div class="world reveal">
+              <h4>World-famous clubs</h4>
+              <div class="world-row">
+                <div class="glass world-card">
+                  <span class="crest sm" style="--c1:#ffffff;--c2:#e6c15a;--ct:#1b2a5e">RM</span>
+                  <b>Real Madrid</b>
+                </div>
+                <div class="glass world-card">
+                  <span class="crest sm" style="--c1:#a50044;--c2:#004d98;--ct:#fff">FCB</span>
+                  <b>FC Barcelona</b>
+                </div>
+                <div class="glass world-card">
+                  <span class="crest sm" style="--c1:#6cabdd;--c2:#1c2c5b;--ct:#fff">MC</span>
+                  <b>Manchester City</b>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 5 -->
+    <section class="slide" id="slide-5" data-title="The Biggest Football Tournaments" aria-label="Slide 5">
+      <div class="slide-inner">
+        <div class="head-center">
+          <span class="eyebrow reveal"><i></i> Main football tournaments</span>
+          <h2 class="reveal">The Biggest <span class="grad">Football</span> Tournaments</h2>
+          <p class="lead reveal">Many teams compete to become champions.</p>
+        </div>
+
+        <div class="cards-3">
+          <article class="tcard reveal">
+            <div class="timg">
+              <img src="https://images.pexels.com/photos/40801664/pexels-photo-40801664.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940" alt="The golden World Cup trophy">
+              <span class="tnum">01</span>
+            </div>
+            <div class="tbody">
+              <h3>FIFA World Cup</h3>
+              <p>The FIFA World Cup is the biggest international football tournament.</p>
+            </div>
+          </article>
+          <article class="tcard reveal">
+            <div class="timg">
+              <img src="https://images.pexels.com/photos/38729654/pexels-photo-38729654.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940" alt="A golden football trophy on the grass">
+              <span class="tnum">02</span>
+            </div>
+            <div class="tbody">
+              <h3>UEFA Champions League</h3>
+              <p>The UEFA Champions League is a famous competition between the best European clubs.</p>
+            </div>
+          </article>
+          <article class="tcard reveal">
+            <div class="timg">
+              <img src="https://images.pexels.com/photos/5886522/pexels-photo-5886522.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940" alt="Football players in a league match">
+              <span class="tnum">03</span>
+            </div>
+            <div class="tbody">
+              <h3>Ukrainian Premier League</h3>
+              <p>The Ukrainian Premier League is the main football league in Ukraine.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 6 -->
+    <section class="slide" id="slide-6" data-title="Football Is More Than a Game" aria-label="Slide 6">
+      <div class="slide-inner grid-2 end-grid">
+        <div class="copy">
+          <span class="eyebrow reveal"><i></i> Conclusion and vocabulary</span>
+          <h2 class="reveal">Football Is More Than a <span class="grad">Game</span></h2>
+          <p class="lead reveal">Football brings people together. It teaches teamwork, discipline and respect. Ukraine has a great football history and many talented players. I think football is an amazing sport!</p>
+          <div class="actions reveal">
+            <button class="btn primary" id="backStart"><span aria-hidden="true">↺</span> Back to Start</button>
+            <button class="btn ghost" data-fs>Fullscreen</button>
+          </div>
+        </div>
+
+        <div class="vocab glass reveal">
+          <div class="vocab-head">
+            <h3>Vocabulary</h3>
+            <span class="hint">Tap 🔊 to listen</span>
+          </div>
+          <table>
+            <thead>
+              <tr><th>English</th><th>Ukrainian</th><th class="sr-only">Listen</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Football</td><td lang="uk">Футбол</td><td><button class="say" data-say="Football" aria-label="Listen: Football">🔊</button></td></tr>
+              <tr><td>Team</td><td lang="uk">Команда</td><td><button class="say" data-say="Team" aria-label="Listen: Team">🔊</button></td></tr>
+              <tr><td>Player</td><td lang="uk">Гравець</td><td><button class="say" data-say="Player" aria-label="Listen: Player">🔊</button></td></tr>
+              <tr><td>Stadium</td><td lang="uk">Стадіон</td><td><button class="say" data-say="Stadium" aria-label="Listen: Stadium">🔊</button></td></tr>
+              <tr><td>Match</td><td lang="uk">Матч</td><td><button class="say" data-say="Match" aria-label="Listen: Match">🔊</button></td></tr>
+              <tr><td>Goal</td><td lang="uk">Гол</td><td><button class="say" data-say="Goal" aria-label="Listen: Goal">🔊</button></td></tr>
+              <tr><td>Tournament</td><td lang="uk">Турнір</td><td><button class="say" data-say="Tournament" aria-label="Listen: Tournament">🔊</button></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Bottom controls -->
+  <footer class="controls">
+    <button class="ctrl" id="prevBtn" aria-label="Previous slide">
+      <span class="arrow" aria-hidden="true">←</span><span class="ctrl-text">Previous</span>
+    </button>
+
+    <div class="counter" aria-live="polite">
+      <div class="num"><span id="curNum" class="cur">01</span><span class="sep">/</span><span class="tot">06</span></div>
+      <div class="ttl" id="curTitle">The History of Football in Ukraine</div>
+    </div>
+
+    <button class="ctrl primary" id="nextBtn" aria-label="Next slide">
+      <span class="ctrl-text">Next</span><span class="arrow" aria-hidden="true">→</span>
+    </button>
+  </footer>
+
+  <p class="credit">Photos: Pexels · Images are for illustration</p>
+
+  <script src="script.js"></script>
+</body>
+</html>
